@@ -3,27 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tic-Tac-Toe</title>
+  <title>Snake</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main>
-    <h1>Tic-Tac-Toe</h1>
-    <p id="status">Player X's turn</p>
+    <h1>Snake</h1>
+    <p id="score">Score: 0</p>
 
-    <div id="board" class="board" aria-label="Tic-tac-toe board">
-      <button class="cell" data-index="0" aria-label="Top left"></button>
-      <button class="cell" data-index="1" aria-label="Top middle"></button>
-      <button class="cell" data-index="2" aria-label="Top right"></button>
-      <button class="cell" data-index="3" aria-label="Middle left"></button>
-      <button class="cell" data-index="4" aria-label="Middle"></button>
-      <button class="cell" data-index="5" aria-label="Middle right"></button>
-      <button class="cell" data-index="6" aria-label="Bottom left"></button>
-      <button class="cell" data-index="7" aria-label="Bottom middle"></button>
-      <button class="cell" data-index="8" aria-label="Bottom right"></button>
+    <canvas id="game" width="360" height="360" aria-label="Snake game"></canvas>
+
+    <div class="controls" aria-label="Snake controls">
+      <button class="up" type="button" data-direction="up" aria-label="Move up">▲</button>
+      <button class="left" type="button" data-direction="left" aria-label="Move left">◀</button>
+      <button class="down" type="button" data-direction="down" aria-label="Move down">▼</button>
+      <button class="right" type="button" data-direction="right" aria-label="Move right">▶</button>
     </div>
 
-    <button id="reset" type="button">Play again</button>
+    <button id="reset" type="button">New game</button>
   </main>
 
   <script src="script.js"></script>
