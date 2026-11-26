@@ -25,15 +25,33 @@ function randomFood() {
 }
 
 function draw() {
-  context.fillStyle = 'white';
+  context.fillStyle = '#eef5ed';
   context.fillRect(0, 0, canvas.width, canvas.height);
 
-  context.fillStyle = '#e63946';
-  context.fillRect(food.x * size, food.y * size, size - 1, size - 1);
+  // Subtle grid makes it easier to follow the snake.
+  context.strokeStyle = '#dce8da';
+  context.lineWidth = 1;
+  for (let position = 0; position <= canvas.width; position += size) {
+    context.beginPath();
+    context.moveTo(position, 0);
+    context.lineTo(position, canvas.height);
+    context.stroke();
+    context.beginPath();
+    context.moveTo(0, position);
+    context.lineTo(canvas.width, position);
+    context.stroke();
+  }
 
-  context.fillStyle = '#3a86ff';
-  snake.forEach(part => {
-    context.fillRect(part.x * size, part.y * size, size - 1, size - 1);
+  context.fillStyle = '#e63946';
+  context.beginPath();
+  context.arc(food.x * size + size / 2, food.y * size + size / 2, size * 0.38, 0, Math.PI * 2);
+  context.fill();
+
+  snake.forEach((part, index) => {
+    context.fillStyle = index === 0 ? '#14532d' : '#22a447';
+    context.beginPath();
+    context.roundRect(part.x * size + 1, part.y * size + 1, size - 2, size - 2, 5);
+    context.fill();
   });
 }
 
@@ -86,7 +104,12 @@ function setDirection(name) {
 
 function reset() {
   clearInterval(timer);
-  snake = [{ x: 10, y: 10 }];
+  snake = [
+    { x: 10, y: 10 },
+    { x: 9, y: 10 },
+    { x: 8, y: 10 },
+    { x: 7, y: 10 }
+  ];
   direction = { x: 1, y: 0 };
   nextDirection = direction;
   score = 0;

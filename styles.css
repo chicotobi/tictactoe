@@ -1,4 +1,4 @@
-:root {
+ :root {
   font-family: system-ui, sans-serif;
 }
 
@@ -16,12 +16,13 @@ body {
 }
 
 main {
-  width: min(92vw, 360px);
+  width: min(94vw, 420px);
   text-align: center;
+  padding: 0.75rem 0 1rem;
 }
 
 h1 {
-  margin: 0.5rem 0;
+  margin: 0.25rem 0;
 }
 
 #score {
@@ -31,36 +32,45 @@ h1 {
 }
 
 canvas {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  border-radius: 8px;
-  background: white;
+  border: 2px solid #cbd8c9;
+  border-radius: 10px;
+  background: #eef5ed;
   box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
 }
 
 .controls {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin: 10px 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
 }
 
 .controls button,
 #reset {
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: #222;
   color: white;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .controls button {
-  min-height: 58px;
-  font-size: 1.25rem;
+  min-height: 76px;
+  font-size: 1.75rem;
+}
+
+.controls button:active,
+#reset:active {
+  background: #444;
+  transform: scale(0.97);
 }
 
 .controls .up {
@@ -84,5 +94,12 @@ canvas {
 
 #reset {
   width: 100%;
-  min-height: 44px;
+  min-height: 52px;
+  font-size: 1rem;
+}
+
+@media (max-height: 700px) {
+  body {
+    place-items: start center;
+  }
 }
